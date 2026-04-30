@@ -19,17 +19,17 @@ class _AiAssistantScreenState extends State<AiAssistantScreen>
 
   final _features = [
     {'icon': '🔬', 'title': 'تشخيص مرض نباتي', 'color': Color(0xFFE53935),
-      'prompt': 'ساعدني في تشخيص مرض نبتتي'},
+     'prompt': 'ساعدني في تشخيص مرض نبتتي'},
     {'icon': '💧', 'title': 'جدول الري الذكي', 'color': Color(0xFF1565C0),
-      'prompt': 'أنشئ لي جدول ري مناسب'},
+     'prompt': 'أنشئ لي جدول ري مناسب'},
     {'icon': '🌱', 'title': 'نصيحة العناية', 'color': Color(0xFF2E7D32),
-      'prompt': 'ما هي أفضل نصيحة لعناية النباتات؟'},
+     'prompt': 'ما هي أفضل نصيحة لعناية النباتات؟'},
     {'icon': '🪴', 'title': 'اختر نبتة مناسبة', 'color': Color(0xFF6A1B9A),
-      'prompt': 'ساعدني في اختيار نبتة مناسبة لمنزلي'},
+     'prompt': 'ساعدني في اختيار نبتة مناسبة لمنزلي'},
     {'icon': '☀️', 'title': 'تحليل بيئة النبات', 'color': Color(0xFFF57F17),
-      'prompt': 'حلل البيئة المناسبة لنباتاتي'},
+     'prompt': 'حلل البيئة المناسبة لنباتاتي'},
     {'icon': '🌿', 'title': 'دليل الزراعة', 'color': Color(0xFF00796B),
-      'prompt': 'أعطني دليل زراعة شامل'},
+     'prompt': 'أعطني دليل زراعة شامل'},
   ];
 
   final _quickReplies = [
@@ -92,7 +92,7 @@ class _AiAssistantScreenState extends State<AiAssistantScreen>
     Future.delayed(const Duration(milliseconds: 100), () {
       if (_scroll.hasClients) {
         _scroll.animateTo(_scroll.position.maxScrollExtent,
-            duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+          duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
       }
     });
   }
@@ -117,51 +117,51 @@ class _AiAssistantScreenState extends State<AiAssistantScreen>
   Widget _buildHeader(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(
-          gradient: LinearGradient(
-              colors: [Color(0xFF1B5E20), Color(0xFF2E7D32)],
-              begin: Alignment.topLeft, end: Alignment.bottomRight)),
+        gradient: LinearGradient(
+          colors: [Color(0xFF1B5E20), Color(0xFF2E7D32)],
+          begin: Alignment.topLeft, end: Alignment.bottomRight)),
       child: SafeArea(bottom: false, child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 18),
         child: Row(children: [
           GestureDetector(
             onTap: () => Navigator.pop(context),
             child: Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(10)),
-                child: const Icon(Icons.arrow_back_ios_new, color: Colors.white, size: 17)),
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.15),
+                borderRadius: BorderRadius.circular(10)),
+              child: const Icon(Icons.arrow_back_ios_new, color: Colors.white, size: 17)),
           ),
           const SizedBox(width: 12),
           Container(
-              width: 42, height: 42,
-              decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.white.withValues(alpha: 0.3))),
-              child: const Icon(Icons.psychology_rounded, color: Colors.white, size: 22)),
+            width: 42, height: 42,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.2),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.3))),
+            child: const Icon(Icons.psychology_rounded, color: Colors.white, size: 22)),
           const SizedBox(width: 10),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('المساعد النباتي الذكي', style: GoogleFonts.cairo(
-                color: Colors.white, fontSize: 15, fontWeight: FontWeight.w800)),
+              color: Colors.white, fontSize: 15, fontWeight: FontWeight.w800)),
             Row(children: [
               Container(
-                  width: 7, height: 7,
-                  decoration: const BoxDecoration(
-                      color: Color(0xFF69F0AE), shape: BoxShape.circle)),
+                width: 7, height: 7,
+                decoration: const BoxDecoration(
+                  color: Color(0xFF69F0AE), shape: BoxShape.circle)),
               const SizedBox(width: 5),
               Text('متاح الآن • ذكاء اصطناعي متقدم', style: GoogleFonts.cairo(
-                  color: Colors.white70, fontSize: 11)),
+                color: Colors.white70, fontSize: 11)),
             ]),
           ])),
           GestureDetector(
             onTap: () => setState(() => _messages.clear()),
             child: Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(10)),
-                child: const Icon(Icons.refresh, color: Colors.white, size: 18)),
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.15),
+                borderRadius: BorderRadius.circular(10)),
+              child: const Icon(Icons.refresh, color: Colors.white, size: 18)),
           ),
         ]),
       )),
@@ -174,17 +174,17 @@ class _AiAssistantScreenState extends State<AiAssistantScreen>
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const SizedBox(height: 8),
         Text('ماذا تريد أن تعرف؟', style: GoogleFonts.cairo(
-            fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.textDark)),
+          fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.textDark)),
         const SizedBox(height: 4),
         Text('اختر أحد الخيارات أو اكتب سؤالك', style: GoogleFonts.cairo(
-            fontSize: 13, color: AppColors.textLight)),
+          fontSize: 13, color: AppColors.textLight)),
         const SizedBox(height: 16),
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2, childAspectRatio: 1.5,
-              crossAxisSpacing: 12, mainAxisSpacing: 12),
+            crossAxisCount: 2, childAspectRatio: 1.5,
+            crossAxisSpacing: 12, mainAxisSpacing: 12),
           itemCount: _features.length,
           itemBuilder: (_, i) {
             final f = _features[i];
@@ -199,17 +199,17 @@ class _AiAssistantScreenState extends State<AiAssistantScreen>
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
                   color: sel
-                      ? (f['color'] as Color).withValues(alpha: 0.15)
-                      : Colors.white,
+                    ? (f['color'] as Color).withValues(alpha: 0.15)
+                    : Colors.white,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                      color: sel
-                          ? f['color'] as Color
-                          : const Color(0xFFEEEEEE),
-                      width: sel ? 1.5 : 1),
+                    color: sel
+                      ? f['color'] as Color
+                      : const Color(0xFFEEEEEE),
+                    width: sel ? 1.5 : 1),
                   boxShadow: [BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.05),
-                      blurRadius: 8, offset: const Offset(0, 2))],
+                    color: Colors.black.withValues(alpha: 0.05),
+                    blurRadius: 8, offset: const Offset(0, 2))],
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -218,10 +218,10 @@ class _AiAssistantScreenState extends State<AiAssistantScreen>
                     Text(f['icon'] as String, style: const TextStyle(fontSize: 26)),
                     const SizedBox(height: 6),
                     Text(f['title'] as String,
-                        style: GoogleFonts.cairo(
-                            fontSize: 12, fontWeight: FontWeight.w700,
-                            color: sel ? f['color'] as Color : AppColors.textDark),
-                        maxLines: 2, overflow: TextOverflow.ellipsis),
+                      style: GoogleFonts.cairo(
+                        fontSize: 12, fontWeight: FontWeight.w700,
+                        color: sel ? f['color'] as Color : AppColors.textDark),
+                      maxLines: 2, overflow: TextOverflow.ellipsis),
                   ],
                 ),
               ),
@@ -232,7 +232,7 @@ class _AiAssistantScreenState extends State<AiAssistantScreen>
         const SizedBox(height: 20),
         // Plant quick-select
         Text('سؤال عن نبتة محددة', style: GoogleFonts.cairo(
-            fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.textDark)),
+          fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.textDark)),
         const SizedBox(height: 10),
         SizedBox(
           height: 80,
@@ -247,16 +247,16 @@ class _AiAssistantScreenState extends State<AiAssistantScreen>
                 onTap: () => _sendMessage('كيف أعتني بنبات ${p.nameAr}؟'),
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: Image.network(p.imageUrl,
-                          width: 52, height: 52, fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => Container(
-                              width: 52, height: 52, color: AppColors.accentLight,
-                              child: const Icon(Icons.eco, color: AppColors.primary)))),
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.network(p.imageUrl,
+                      width: 52, height: 52, fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Container(
+                        width: 52, height: 52, color: AppColors.accentLight,
+                        child: const Icon(Icons.eco, color: AppColors.primary)))),
                   const SizedBox(height: 4),
                   Text(p.nameAr, style: GoogleFonts.cairo(
-                      fontSize: 9, color: AppColors.textMedium),
-                      maxLines: 1, overflow: TextOverflow.ellipsis),
+                    fontSize: 9, color: AppColors.textMedium),
+                    maxLines: 1, overflow: TextOverflow.ellipsis),
                 ]),
               );
             },
@@ -287,12 +287,12 @@ class _AiAssistantScreenState extends State<AiAssistantScreen>
         children: [
           if (!msg.isUser) ...[
             Container(
-                width: 32, height: 32,
-                decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                        colors: [Color(0xFF1B5E20), Color(0xFF43A047)]),
-                    borderRadius: BorderRadius.circular(10)),
-                child: const Icon(Icons.eco, color: Colors.white, size: 17)),
+              width: 32, height: 32,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF1B5E20), Color(0xFF43A047)]),
+                borderRadius: BorderRadius.circular(10)),
+              child: const Icon(Icons.eco, color: Colors.white, size: 17)),
             const SizedBox(width: 8),
           ],
           Flexible(child: Container(
@@ -300,18 +300,18 @@ class _AiAssistantScreenState extends State<AiAssistantScreen>
             decoration: BoxDecoration(
               color: msg.isUser ? AppColors.primary : Colors.white,
               borderRadius: BorderRadius.only(
-                  topLeft: const Radius.circular(18),
-                  topRight: const Radius.circular(18),
-                  bottomLeft: msg.isUser ? const Radius.circular(18) : Radius.zero,
-                  bottomRight: msg.isUser ? Radius.zero : const Radius.circular(18)),
+                topLeft: const Radius.circular(18),
+                topRight: const Radius.circular(18),
+                bottomLeft: msg.isUser ? const Radius.circular(18) : Radius.zero,
+                bottomRight: msg.isUser ? Radius.zero : const Radius.circular(18)),
               boxShadow: [BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.06),
-                  blurRadius: 8, offset: const Offset(0, 2))],
+                color: Colors.black.withValues(alpha: 0.06),
+                blurRadius: 8, offset: const Offset(0, 2))],
             ),
             child: Text(msg.text,
-                style: GoogleFonts.cairo(
-                    color: msg.isUser ? Colors.white : AppColors.textDark,
-                    fontSize: 13, height: 1.6)),
+              style: GoogleFonts.cairo(
+                color: msg.isUser ? Colors.white : AppColors.textDark,
+                fontSize: 13, height: 1.6)),
           )),
           if (msg.isUser) const SizedBox(width: 8),
         ],
@@ -324,24 +324,24 @@ class _AiAssistantScreenState extends State<AiAssistantScreen>
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
         Container(
-            width: 32, height: 32,
-            decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                    colors: [Color(0xFF1B5E20), Color(0xFF43A047)]),
-                borderRadius: BorderRadius.circular(10)),
-            child: const Icon(Icons.eco, color: Colors.white, size: 17)),
+          width: 32, height: 32,
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [Color(0xFF1B5E20), Color(0xFF43A047)]),
+            borderRadius: BorderRadius.circular(10)),
+          child: const Icon(Icons.eco, color: Colors.white, size: 17)),
         const SizedBox(width: 8),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(18),
-                  topRight: Radius.circular(18),
-                  bottomRight: Radius.circular(18)),
-              boxShadow: [BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.06),
-                  blurRadius: 8, offset: const Offset(0, 2))]),
+            color: Colors.white,
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(18),
+              topRight: Radius.circular(18),
+              bottomRight: Radius.circular(18)),
+            boxShadow: [BoxShadow(
+              color: Colors.black.withValues(alpha: 0.06),
+              blurRadius: 8, offset: const Offset(0, 2))]),
           child: _TypingDots(),
         ),
       ]),
@@ -363,11 +363,11 @@ class _AiAssistantScreenState extends State<AiAssistantScreen>
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
               decoration: BoxDecoration(
-                  color: AppColors.accentLight,
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: AppColors.primary.withValues(alpha: 0.3))),
+                color: AppColors.accentLight,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: AppColors.primary.withValues(alpha: 0.3))),
               child: Text(_quickReplies[i], style: GoogleFonts.cairo(
-                  color: AppColors.primary, fontSize: 12, fontWeight: FontWeight.w600)),
+                color: AppColors.primary, fontSize: 12, fontWeight: FontWeight.w600)),
             ),
           ),
         ),
@@ -378,11 +378,11 @@ class _AiAssistantScreenState extends State<AiAssistantScreen>
   Widget _buildInputBar() {
     return Container(
       padding: EdgeInsets.fromLTRB(16, 10, 16,
-          MediaQuery.of(context).padding.bottom + 10),
+        MediaQuery.of(context).padding.bottom + 10),
       decoration: BoxDecoration(
-          color: Colors.white,
-          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.08),
-              blurRadius: 12, offset: const Offset(0, -4))]),
+        color: Colors.white,
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.08),
+          blurRadius: 12, offset: const Offset(0, -4))]),
       child: Row(children: [
         Expanded(child: TextField(
           controller: _msgCtrl,
@@ -392,7 +392,7 @@ class _AiAssistantScreenState extends State<AiAssistantScreen>
             filled: true,
             fillColor: const Color(0xFFF5F5F5),
             border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(24), borderSide: BorderSide.none),
+              borderRadius: BorderRadius.circular(24), borderSide: BorderSide.none),
             contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             suffixIcon: IconButton(
               icon: const Icon(Icons.mic_outlined, color: AppColors.textLight),
@@ -405,12 +405,12 @@ class _AiAssistantScreenState extends State<AiAssistantScreen>
         GestureDetector(
           onTap: () => _sendMessage(_msgCtrl.text),
           child: Container(
-              width: 46, height: 46,
-              decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [Color(0xFF2E7D32), Color(0xFF43A047)]),
-                  shape: BoxShape.circle),
-              child: const Icon(Icons.send_rounded, color: Colors.white, size: 20)),
+            width: 46, height: 46,
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                colors: [Color(0xFF2E7D32), Color(0xFF43A047)]),
+              shape: BoxShape.circle),
+            child: const Icon(Icons.send_rounded, color: Colors.white, size: 20)),
         ),
       ]),
     );
@@ -456,10 +456,10 @@ class _TypingDotsState extends State<_TypingDots>
             child: Transform.translate(
               offset: Offset(0, -6 * y),
               child: Container(
-                  width: 8, height: 8,
-                  decoration: BoxDecoration(
-                      color: AppColors.primary.withValues(alpha: 0.4 + y * 0.6),
-                      shape: BoxShape.circle)),
+                width: 8, height: 8,
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.4 + y * 0.6),
+                  shape: BoxShape.circle)),
             ),
           );
         }),

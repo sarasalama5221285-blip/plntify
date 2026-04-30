@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../theme.dart';
 import 'login_screen.dart';
+import 'welcome_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -13,19 +14,29 @@ class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _ctrl;
   late Animation<double> _fade;
-  late Animation<Offset> _slide;
+  late Animation<double> _scale;
 
   @override
   void initState() {
     super.initState();
-    _ctrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 1500));
+    _ctrl = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 1200));
     _fade = CurvedAnimation(parent: _ctrl, curve: Curves.easeIn);
-    _slide = Tween<Offset>(begin: const Offset(0, 0.25), end: Offset.zero)
-        .animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeOutCubic));
+    _scale = Tween<double>(begin: 0.85, end: 1.0)
+        .animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeOutBack));
     _ctrl.forward();
-    Future.delayed(const Duration(seconds: 3), () {
-      if (mounted) Navigator.pushReplacement(
-        context, MaterialPageRoute(builder: (_) => const LoginScreen()));
+
+    // Auto navigate after 2.5s
+    Future.delayed(const Duration(milliseconds: 2500), () {
+      if (mounted) {
+        Navigator.pushReplacement(context,
+          PageRouteBuilder(
+            pageBuilder: (_, __, ___) => const LoginScreen(),
+            transitionsBuilder: (_, anim, __, child) =>
+                FadeTransition(opacity: anim, child: child),
+            transitionDuration: const Duration(milliseconds: 500),
+          ));
+      }
     });
   }
 
@@ -35,72 +46,100 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Stack(children: [
-        Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft, end: Alignment.bottomRight,
-              colors: [Color(0xFF1B5E20), Color(0xFF2E7D32), Color(0xFF43A047)],
-            ),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF1B5E20), Color(0xFF2E7D32), Color(0xFF43A047)],
           ),
         ),
-        Positioned(top: -60, right: -60,
-          child: Container(width: 280, height: 280,
-            decoration: BoxDecoration(shape: BoxShape.circle,
-              color: Colors.white.withValues(alpha: 0.07)))),
-        Positioned(bottom: -100, left: -80,
-          child: Container(width: 320, height: 320,
-            decoration: BoxDecoration(shape: BoxShape.circle,
-              color: Colors.white.withValues(alpha: 0.05)))),
-        Center(
-          child: FadeTransition(opacity: _fade,
-            child: SlideTransition(position: _slide,
-              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Container(
-                  width: 100, height: 100,
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(28),
-                    border: Border.all(color: Colors.white.withValues(alpha: 0.4), width: 1.5),
-                    boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.2),
-                      blurRadius: 20, offset: const Offset(0, 8))],
-                  ),
-                  child: const Icon(Icons.eco_rounded, color: Colors.white, size: 54),
-                ),
-                const SizedBox(height: 28),
-                Text('Plantify', style: GoogleFonts.playfairDisplay(
-                  color: Colors.white, fontSize: 44, fontWeight: FontWeight.w700, letterSpacing: 1)),
-                const SizedBox(height: 6),
-                Text('Smart Plant Care', style: GoogleFonts.cairo(
-                  color: Colors.white70, fontSize: 15, letterSpacing: 2.5)),
-                const SizedBox(height: 70),
-                Text('مرحباً بك في عالم النباتات', style: GoogleFonts.cairo(
-                  color: Colors.white, fontSize: 22, fontWeight: FontWeight.w700)),
-                const SizedBox(height: 14),
-                Text('اعتنِ بنباتاتك وتعرف عليها بسهولة', style: GoogleFonts.cairo(
-                  color: Colors.white70, fontSize: 14)),
-                const SizedBox(height: 60),
-                GestureDetector(
-                  onTap: () => Navigator.pushReplacement(context,
-                    MaterialPageRoute(builder: (_) => const LoginScreen())),
-                  child: Container(
-                    width: 220,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(40),
-                      boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.25),
-                        blurRadius: 16, offset: const Offset(0, 6))],
+        child: Stack(children: [
+          // Decorative circles
+          Positioned(top: -80, right: -80,
+            child: Container(width: 280, height: 280,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.white.withValues(alpha: 0.06)))),
+          Positioned(bottom: -100, left: -80,
+            child: Container(width: 320, height: 320,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.white.withValues(alpha: 0.05)))),
+          Positioned(top: 200, left: -60,
+            child: Container(width: 160, height: 160,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.white.withValues(alpha: 0.04)))),
+          // Center content
+          Center(
+            child: FadeTransition(
+              opacity: _fade,
+              child: ScaleTransition(
+                scale: _scale,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // Logo icon
+                    Container(
+                      width: 100, height: 100,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(28),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.35), width: 1.5),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.15),
+                            blurRadius: 24, offset: const Offset(0, 8)),
+                        ],
+                      ),
+                      child: const Icon(Icons.eco_rounded,
+                        color: Colors.white, size: 56),
                     ),
-                    child: Text('ابدأ الآن', textAlign: TextAlign.center,
-                      style: GoogleFonts.cairo(color: AppColors.primary,
-                        fontSize: 18, fontWeight: FontWeight.w800)),
+                    const SizedBox(height: 24),
+                    // Plantify text
+                    Text('Plantify',
+                      style: GoogleFonts.playfairDisplay(
+                        color: Colors.white,
+                        fontSize: 46,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.2,
+                      )),
+                    const SizedBox(height: 8),
+                    // Smart plant care
+                    Text('Smart Plant Care',
+                      style: GoogleFonts.cairo(
+                        color: Colors.white.withValues(alpha: 0.8),
+                        fontSize: 15,
+                        letterSpacing: 3,
+                        fontWeight: FontWeight.w300,
+                      )),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          // Bottom loader indicator
+          Positioned(
+            bottom: 60,
+            left: 0, right: 0,
+            child: FadeTransition(
+              opacity: _fade,
+              child: Column(children: [
+                SizedBox(
+                  width: 32, height: 32,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    valueColor: AlwaysStoppedAnimation(
+                      Colors.white.withValues(alpha: 0.5)),
                   ),
                 ),
               ]),
-            )),
-        ),
-      ]),
+            ),
+          ),
+        ]),
+      ),
     );
   }
 }

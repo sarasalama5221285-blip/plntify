@@ -5,9 +5,13 @@ import 'home_screen.dart';
 import 'encyclopedia_screen.dart';
 import 'my_garden_screen.dart';
 import 'chat_screen.dart';
+// ai assistant linked from home
 import 'settings_screen.dart';
 import 'search_screen.dart';
+import 'ai_assistant_screen.dart';
+import 'profile_screen.dart';
 import 'notifications_screen.dart';
+import 'ai_assistant_screen.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../theme.dart';
 import '../models/data.dart';
+import '../models/app_state.dart';
 import 'add_reminder_screen.dart';
 
 class PlantDetailScreen extends StatefulWidget {
@@ -14,7 +15,7 @@ class PlantDetailScreen extends StatefulWidget {
 class _PlantDetailScreenState extends State<PlantDetailScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabs;
-  bool _isFav = false;
+  late bool _isFav;
 
   @override
   void initState() {
@@ -43,8 +44,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen>
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.9),
                   shape: BoxShape.circle),
-                child: const Icon(Icons.arrow_back_ios_new, color: AppColors.textDark, size: 16),
-              ),
+                child: const Icon(Icons.arrow_back_ios_new, color: AppColors.textDark, size: 16)),
               onPressed: () => Navigator.pop(context),
             ),
             actions: [
@@ -55,8 +55,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen>
                     color: Colors.white.withValues(alpha: 0.9),
                     shape: BoxShape.circle),
                   child: Icon(_isFav ? Icons.favorite : Icons.favorite_border,
-                    color: _isFav ? Colors.red : AppColors.textDark, size: 18),
-                ),
+                    color: _isFav ? Colors.red : AppColors.textDark, size: 18)),
                 onPressed: () => setState(() => _isFav = !_isFav),
               ),
               const SizedBox(width: 8),
@@ -79,91 +78,109 @@ class _PlantDetailScreenState extends State<PlantDetailScreen>
                         color: AppColors.primary.withValues(alpha: 0.85),
                         borderRadius: BorderRadius.circular(20)),
                       child: Text(p.categoryAr, style: GoogleFonts.cairo(
-                        color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600)),
-                    ),
+                        color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600))),
                     const SizedBox(height: 8),
                     Text(p.nameAr, style: GoogleFonts.cairo(
                       color: Colors.white, fontSize: 26, fontWeight: FontWeight.w800)),
                     Text(p.scientificName, style: GoogleFonts.cairo(
                       color: Colors.white70, fontSize: 14, fontStyle: FontStyle.italic)),
-                  ]),
-                ),
+                  ])),
               ]),
             ),
           ),
-          SliverToBoxAdapter(
-            child: Column(children: [
-              // Care indicators
-              Padding(
-                padding: const EdgeInsets.all(20),
-                child: Row(children: [
-                  _careChip(Icons.light_mode_outlined, p.light, const Color(0xFFF57F17)),
-                  const SizedBox(width: 10),
-                  _careChip(Icons.water_drop_outlined, p.water, const Color(0xFF1565C0)),
-                  const SizedBox(width: 10),
-                  _careChip(Icons.thermostat_outlined, p.temp, const Color(0xFFE53935)),
-                ]),
+          SliverToBoxAdapter(child: Column(children: [
+            // Care chips
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: Row(children: [
+                _careChip(Icons.light_mode_outlined, p.light, const Color(0xFFF57F17)),
+                const SizedBox(width: 10),
+                _careChip(Icons.water_drop_outlined, p.water, const Color(0xFF1565C0)),
+                const SizedBox(width: 10),
+                _careChip(Icons.thermostat_outlined, p.temp, const Color(0xFFE53935)),
+              ]),
+            ),
+            // Tabs
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 20),
+              decoration: BoxDecoration(
+                color: Colors.white, borderRadius: BorderRadius.circular(14)),
+              child: TabBar(
+                controller: _tabs,
+                indicator: BoxDecoration(
+                  color: AppColors.primary, borderRadius: BorderRadius.circular(12)),
+                indicatorSize: TabBarIndicatorSize.tab,
+                labelColor: Colors.white,
+                unselectedLabelColor: AppColors.textMedium,
+                labelStyle: GoogleFonts.cairo(fontWeight: FontWeight.w700, fontSize: 13),
+                tabs: const [Tab(text: 'حول النبات'), Tab(text: 'دليل العناية')],
               ),
-              // Tabs
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 20),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(14)),
-                child: TabBar(
-                  controller: _tabs,
-                  indicator: BoxDecoration(
-                    color: AppColors.primary,
-                    borderRadius: BorderRadius.circular(12)),
-                  indicatorSize: TabBarIndicatorSize.tab,
-                  labelColor: Colors.white,
-                  unselectedLabelColor: AppColors.textMedium,
-                  labelStyle: GoogleFonts.cairo(fontWeight: FontWeight.w700, fontSize: 13),
-                  tabs: const [Tab(text: 'حول النبات'), Tab(text: 'دليل العناية المتقدم')],
-                ),
-              ),
-              SizedBox(
-                height: 600,
-                child: TabBarView(controller: _tabs, children: [
-                  _aboutTab(p),
-                  _careTab(p),
-                ]),
-              ),
-            ]),
-          ),
+            ),
+            SizedBox(height: 600,
+              child: TabBarView(controller: _tabs, children: [
+                _aboutTab(p),
+                _careTab(p),
+              ])),
+          ])),
         ]),
         bottomNavigationBar: Container(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
           decoration: BoxDecoration(
             color: Colors.white,
             boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.08),
               blurRadius: 12, offset: const Offset(0, -4))]),
-          child: Row(children: [
-            Expanded(child: OutlinedButton(
-              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => AddReminderScreen(plant: p))),
-              style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: AppColors.primary),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                padding: const EdgeInsets.symmetric(vertical: 14),
-              ),
-              child: Text('إضافة تذكير', style: GoogleFonts.cairo(
-                color: AppColors.primary, fontWeight: FontWeight.w700)),
-            )),
-            const SizedBox(width: 12),
-            Expanded(child: ElevatedButton(
-              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => AddReminderScreen(plant: p))),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                padding: const EdgeInsets.symmetric(vertical: 14),
-              ),
-              child: Text('أضف إلى حديقتي', style: GoogleFonts.cairo(
-                color: Colors.white, fontWeight: FontWeight.w700)),
-            )),
-          ]),
+          child: ValueListenableBuilder<List<PlantModel>>(
+            valueListenable: AppState.myGardenPlants,
+            builder: (_, gardenPlants, __) {
+              final inGarden = gardenPlants.any((g) => g.id == p.id);
+              return Row(children: [
+                Expanded(child: OutlinedButton.icon(
+                  onPressed: () => Navigator.push(context,
+                    MaterialPageRoute(builder: (_) => AddReminderScreen(plant: p))),
+                  icon: const Icon(Icons.alarm_add, size: 18),
+                  label: Text('إضافة تذكير', style: GoogleFonts.cairo(fontWeight: FontWeight.w700)),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.primary,
+                    side: const BorderSide(color: AppColors.primary),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    padding: const EdgeInsets.symmetric(vertical: 14)),
+                )),
+                const SizedBox(width: 12),
+                Expanded(child: ElevatedButton.icon(
+                  onPressed: () {
+                    if (inGarden) {
+                      AppState.removePlant(p.id);
+                      _showSnack(context, '${p.nameAr} تم إزالته من حديقتك 🌿', isRemove: true);
+                    } else {
+                      AppState.addPlant(p);
+                      _showSnack(context, '${p.nameAr} تمت إضافته لحديقتك ✅');
+                    }
+                  },
+                  icon: Icon(inGarden ? Icons.remove_circle_outline : Icons.yard_rounded, size: 18),
+                  label: Text(inGarden ? 'إزالة من حديقتي' : 'أضف لحديقتي',
+                    style: GoogleFonts.cairo(fontWeight: FontWeight.w700, fontSize: 13)),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: inGarden ? const Color(0xFFE53935) : AppColors.primary,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    padding: const EdgeInsets.symmetric(vertical: 14)),
+                )),
+              ]);
+            },
+          ),
         ),
       ),
     );
+  }
+
+  void _showSnack(BuildContext context, String msg, {bool isRemove = false}) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(msg, style: GoogleFonts.cairo(color: Colors.white)),
+      backgroundColor: isRemove ? const Color(0xFFE53935) : AppColors.primary,
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      duration: const Duration(seconds: 2),
+    ));
   }
 
   Widget _careChip(IconData icon, String val, Color color) {
@@ -172,14 +189,12 @@ class _PlantDetailScreenState extends State<PlantDetailScreen>
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: color.withValues(alpha: 0.2)),
-      ),
+        border: Border.all(color: color.withValues(alpha: 0.2))),
       child: Column(children: [
         Icon(icon, color: color, size: 22),
         const SizedBox(height: 6),
-        Text(val, textAlign: TextAlign.center,
-          style: GoogleFonts.cairo(fontSize: 10, color: AppColors.textDark,
-            fontWeight: FontWeight.w600)),
+        Text(val, textAlign: TextAlign.center, style: GoogleFonts.cairo(
+          fontSize: 10, color: AppColors.textDark, fontWeight: FontWeight.w600)),
       ]),
     ));
   }
@@ -199,26 +214,25 @@ class _PlantDetailScreenState extends State<PlantDetailScreen>
         _detailRow('الماء', p.water, Icons.water_drop),
         _detailRow('الرطوبة', p.humidity, Icons.water),
         _detailRow('الصعوبة', p.difficultyAr, Icons.bar_chart),
-        const SizedBox(height: 20),
         if (p.tags.isNotEmpty) ...[
+          const SizedBox(height: 16),
           Text('الوسوم', style: GoogleFonts.cairo(
             fontSize: 14, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 10),
-          Wrap(spacing: 8, children: p.tags.map((t) => Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: AppColors.accentLight,
-              borderRadius: BorderRadius.circular(20)),
-            child: Text(t, style: GoogleFonts.cairo(
-              color: AppColors.primary, fontSize: 12, fontWeight: FontWeight.w600)),
-          )).toList()),
+          const SizedBox(height: 8),
+          Wrap(spacing: 8, runSpacing: 6,
+            children: p.tags.map((t) => Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: AppColors.accentLight, borderRadius: BorderRadius.circular(20)),
+              child: Text(t, style: GoogleFonts.cairo(
+                color: AppColors.primary, fontSize: 12, fontWeight: FontWeight.w600)),
+            )).toList()),
         ],
         const SizedBox(height: 20),
-        // FAQ
-        _faqItem('هل تحتاج الجنطيانا للكثير من الماء؟',
-          'لا، التربة المشبعة تقتل الجذور في القاع.'),
-        _faqItem('متى تظهر الأزهار الزرقاء؟',
-          'تزهر عادةً في أواخر الصيف وبداية الخريف.'),
+        _faqItem('هل تحتاج هذه النبتة للكثير من الماء؟',
+          'لا، التربة المشبعة تقتل الجذور. اري عند جفاف سطح التربة فقط.'),
+        _faqItem('ما هو أفضل وقت للتسميد؟',
+          'الربيع والصيف هما موسم النمو، سمّد مرة شهرياً بسماد متوازن.'),
       ]),
     );
   }
@@ -228,15 +242,12 @@ class _PlantDetailScreenState extends State<PlantDetailScreen>
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFEEEEEE)),
-      ),
+        color: Colors.white, borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFEEEEEE))),
       child: Row(children: [
         Icon(icon, color: AppColors.primary, size: 20),
         const SizedBox(width: 12),
-        Text(label, style: GoogleFonts.cairo(
-          color: AppColors.textMedium, fontSize: 13)),
+        Text(label, style: GoogleFonts.cairo(color: AppColors.textMedium, fontSize: 13)),
         const Spacer(),
         Text(value, style: GoogleFonts.cairo(
           color: AppColors.textDark, fontWeight: FontWeight.w700, fontSize: 13)),
@@ -251,9 +262,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen>
         fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textDark)),
       children: [Padding(
         padding: const EdgeInsets.only(bottom: 10),
-        child: Text(a, style: GoogleFonts.cairo(
-          fontSize: 13, color: AppColors.textMedium)),
-      )],
+        child: Text(a, style: GoogleFonts.cairo(fontSize: 13, color: AppColors.textMedium)))],
     );
   }
 
@@ -262,16 +271,16 @@ class _PlantDetailScreenState extends State<PlantDetailScreen>
       padding: const EdgeInsets.all(20),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         _careSection('🌱 إعادة الزراعة', [
-          'يُفضل نقل النبات إلى وعاء أكبر كل عامين في فصل الربيع',
-          'لضمان نمو الجذور البحرية',
+          'يُفضل نقل النبات إلى وعاء أكبر كل عامين في فصل الربيع.',
+          'لضمان نمو الجذور تأكد من وجود فتحات تصريف في القاع.',
         ]),
         _careSection('💧 التسميد', [
-          'استخدم سماداً متوازناً مرة شهرياً',
-          'خلال موسم النمو (الربيع والصيف)',
+          'استخدم سماداً متوازناً مرة شهرياً خلال موسم النمو.',
+          'الربيع والصيف هما موسم النمو الأساسي.',
         ]),
         _careSection('🐛 الآفات والمشكلات الشائعة', [
           'اصفرار الأوراق: غالباً بسبب كثرة الري أو نقص الإضاءة.',
-          'العنكبوت الأحمر: تأكد من رش الأوراق بالماء لمنع ظهور هذه الآفة.',
+          'العنكبوت الأحمر: رش الأوراق بالماء يمنع ظهور هذه الآفة.',
         ]),
       ]),
     );
@@ -282,11 +291,9 @@ class _PlantDetailScreenState extends State<PlantDetailScreen>
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        color: Colors.white, borderRadius: BorderRadius.circular(16),
         boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05),
-          blurRadius: 8, offset: const Offset(0, 2))],
-      ),
+          blurRadius: 8, offset: const Offset(0, 2))]),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(title, style: GoogleFonts.cairo(
           fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.textDark)),
@@ -297,8 +304,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen>
             const Text('•  ', style: TextStyle(color: AppColors.primary, fontSize: 16)),
             Expanded(child: Text(t, style: GoogleFonts.cairo(
               fontSize: 13, color: AppColors.textMedium, height: 1.6))),
-          ]),
-        )),
+          ]))),
       ]),
     );
   }

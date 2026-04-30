@@ -22,7 +22,7 @@ class PlantifyApp extends StatelessWidget {
       title: 'Plantify',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.theme,
-      home: const SplashScreen(),
+      home: const SplashScreen(), // SplashScreen → WelcomeScreen → LoginScreen
     );
   }
 }
