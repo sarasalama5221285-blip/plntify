@@ -123,7 +123,7 @@ class _HomeScreenState extends State<HomeScreen> {
           _toolCard(Icons.light_mode_rounded, 'قياس\nالضوء', const Color(0xFFF57F17), () =>
             Navigator.push(context, MaterialPageRoute(builder: (_) => const LightMeterScreen()))),
           const SizedBox(width: 10),
-          _toolCard(Icons.alarm_rounded, 'تذكير', AppColors.primary, () =>
+          _toolCard(Icons.alarm_rounded, 'تذكير\n', AppColors.primary, () =>
             Navigator.push(context, MaterialPageRoute(builder: (_) => const AddReminderScreen()))),
           const SizedBox(width: 10),
           _toolCard(Icons.psychology_rounded, 'ذكاء\nاصطناعي', const Color(0xFF6A1B9A), () =>
@@ -262,7 +262,7 @@ class _HomeScreenState extends State<HomeScreen> {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2, childAspectRatio: 0.78,
+                crossAxisCount: 2, childAspectRatio: 0.68,
                 crossAxisSpacing: 14, mainAxisSpacing: 14),
               itemCount: _filteredPlants.length,
               itemBuilder: (ctx, i) => _plantCard(ctx, _filteredPlants[i]),

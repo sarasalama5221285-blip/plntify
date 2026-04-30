@@ -116,7 +116,7 @@ class _PlantDetailScreenState extends State<PlantDetailScreen>
                 tabs: const [Tab(text: 'حول النبات'), Tab(text: 'دليل العناية')],
               ),
             ),
-            SizedBox(height: 600,
+            SizedBox(height: 900,
               child: TabBarView(controller: _tabs, children: [
                 _aboutTab(p),
                 _careTab(p),
@@ -233,7 +233,10 @@ class _PlantDetailScreenState extends State<PlantDetailScreen>
           'لا، التربة المشبعة تقتل الجذور. اري عند جفاف سطح التربة فقط.'),
         _faqItem('ما هو أفضل وقت للتسميد؟',
           'الربيع والصيف هما موسم النمو، سمّد مرة شهرياً بسماد متوازن.'),
-      ]),
+        const SizedBox(height: 120),
+      ]
+
+      ),
     );
   }
 
